@@ -71,4 +71,7 @@ jobs:
 
       - run: npm ci
       - run: npx tsc --noEmit
+      # laravel-vite-plugin は CI で Vite の開発サーバーを起動させないので、テスト（vitest）の時だけ確認を外す
       - run: npm test
+        env:
+          LARAVEL_BYPASS_ENV_CHECK: '1'
