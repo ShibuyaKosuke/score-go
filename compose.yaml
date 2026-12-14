@@ -1,0 +1,29 @@
+# Go アプリはホストで `npm run dev`（go run + Vite）として動かし、DB・解析・メールだけをコンテナで持つ
+services:
+    mysql:
+        image: 'mysql:8.4'
+        ports:
+            - '127.0.0.1:${FORWARD_DB_PORT:-3320}:3306'
+        environment:
+            MYSQL_ROOT_PASSWORD: 'password'
+            MYSQL_ROOT_HOST: '%'
+            MYSQL_DATABASE: 'score'
+        volumes:
+            - 'score-go-mysql:/var/lib/mysql'
+        healthcheck:
+            test: ['CMD', 'mysqladmin', 'ping', '-ppassword']
+            retries: 3
+            timeout: 5s
+    analyzer:
+        build:
+            context: './analyzer'
+        image: 'score-analyzer'
+        ports:
+            - '127.0.0.1:${FORWARD_ANALYZER_PORT:-8093}:8000'
+    mailpit:
+        image: 'axllent/mailpit:latest'
+        ports:
+            - '127.0.0.1:${FORWARD_MAILPIT_PORT:-1035}:1025'
+            - '127.0.0.1:${FORWARD_MAILPIT_DASHBOARD_PORT:-8035}:8025'
+volumes:
+    score-go-mysql:

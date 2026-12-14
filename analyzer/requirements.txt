@@ -1,0 +1,12 @@
+cython==3.3.0
+librosa==0.11.0
+mido==1.3.3
+numpy==2.0.2
+scipy==1.18.1
+setuptools==84.0.0
+soundfile==0.14.0
+madmom @ git+https://github.com/CPJKU/madmom
+vamp==1.1.0
+faster-whisper==1.2.1
+# faster-whisper 1.2.1 は av.open(metadata_errors=...) を使う。av 19 でこの引数が無くなり歌詞の書き起こしが落ちる
+av==18.1.0
