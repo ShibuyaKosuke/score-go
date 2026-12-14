@@ -7,6 +7,7 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/handlers/admin"
 	"app/handlers/analysisretries"
 	"app/handlers/artists"
 	"app/handlers/artistsuggestions"
@@ -64,6 +65,7 @@ func songRoutes(route *routing.Router) {
 		route.Put("/viewer-settings", viewersettings.Update).Name("viewer-settings.update")
 
 		route.Get("/dashboard", dashboard.Show).Name("dashboard")
+		route.Get("/admin", admin.Show).Name("admin")
 		route.Post("/notifications/{notification}/read", notifications.Read).Name("notifications.read")
 		route.Delete("/notifications", notifications.ReadAll).Name("notifications.read-all")
 		route.Get("/setlists", setlists.Index).Name("setlists.index")

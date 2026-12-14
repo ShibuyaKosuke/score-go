@@ -18,6 +18,7 @@ import (
 	"app/events"
 	"app/jobs"
 	"app/listeners"
+	"app/middleware"
 	"app/models"
 	"app/resources"
 	"app/routes"
@@ -33,6 +34,7 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			m.Global.Append(middleware.NoIndex{})
 			m.Web.Append(auth.Session[models.User]{})
 
 			m.Web.Append(inertia.Middleware{
@@ -61,7 +63,7 @@ func share(r *web.Request) (inertia.Props, error) {
 	props := inertia.Props{
 		"name":          config.From(r).App.Name,
 		"status":        r.Session().Get("status"),
-		"auth.user":     user,
+		"auth.user":     user.Me(),
 		"notifications": []models.NotificationView{},
 	}
 

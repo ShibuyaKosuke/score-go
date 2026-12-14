@@ -1,10 +1,14 @@
+// 他の人（投稿者など）として見える情報は id と name だけ...
 export type User = {
     id: number;
     name: string;
+};
+
+// ログイン中の本人...
+export type Me = User & {
     email: string;
     email_verified_at: string | null;
     is_admin: boolean;
-    created_at: string;
 };
 
 export type Artist = {
@@ -46,7 +50,7 @@ export type Paginated<T> = {
 
 export type SharedProps = {
     name: string;
-    auth: { user: User | null };
+    auth: { user: Me | null };
     status: string | null;
 };
 
