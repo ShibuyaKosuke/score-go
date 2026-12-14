@@ -153,3 +153,18 @@ func DeleteSong(song *Song) auth.Ability[User] {
 		return auth.Allow(user.ID == song.UserID)
 	}
 }
+
+// SameSongs は音声のタグと同じ楽曲（曲名が一致し、タグにアーティストがあればそれも一致）。見られる曲だけ...
+func SameSongs(ctx context.Context, title string, artist *string, user *User) ([]Song, error) {
+	return model.Query[Song]().
+		Scope(VisibleTo(user)).
+		WhereEq("title", title).
+		When(artist != nil, func(q *model.Builder[Song]) *model.Builder[Song] {
+			return q.WhereHas("artist", func(a *model.Builder[Artist]) *model.Builder[Artist] { return a.WhereEq("name", *artist) })
+		}).
+		With("artist").
+		OrderByDesc("is_published").
+		OrderByDesc("views").
+		Limit(3).
+		Get(ctx)
+}

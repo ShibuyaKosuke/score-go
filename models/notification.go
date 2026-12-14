@@ -10,7 +10,7 @@ import (
 
 // PHP 版の database 通知と同じ値で書く。移行したデータもそのまま読めるように...
 const (
-	UserMorphType            = `App\Models\User`
+	UserMorphType             = `App\Models\User`
 	AudioAnalysisFinishedType = `App\Notifications\AudioAnalysisFinished`
 )
 
