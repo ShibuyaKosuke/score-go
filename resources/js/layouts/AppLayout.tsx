@@ -20,6 +20,7 @@ import AppLogo from '@/components/AppLogo';
 import Dropdown, { MenuSeparator, menuItem } from '@/components/Dropdown';
 import NotificationBell from '@/components/NotificationBell';
 import { Button, Callout, Input, cx } from '@/components/ui';
+import { useStatus } from '@/lib/status';
 import type { SharedProps } from '@/types';
 
 type NavItem = { label: string; href: string; icon: LucideIcon; active: (url: string) => boolean };
@@ -65,6 +66,7 @@ function SearchBox({ className, size = 'sm' }: { className?: string; size?: 'sm'
 export default function AppLayout({ title, children }: { title?: string; children: ReactNode }) {
     const { props, url } = usePage<SharedProps>();
     const user = props.auth.user;
+    const status = useStatus();
     const [sidebar, setSidebar] = useState(false);
 
     useEffect(() => router.on('navigate', () => setSidebar(false)), []);
@@ -204,7 +206,7 @@ export default function AppLayout({ title, children }: { title?: string; childre
             )}
 
             <main className="mx-auto max-w-7xl px-4 py-6 lg:px-8">
-                {props.status && <Callout variant="success" icon={CheckCircle} heading={props.status} className="mb-4" />}
+                {status && <Callout variant="success" icon={CheckCircle} heading={status} className="mb-4" />}
                 {children}
             </main>
         </div>

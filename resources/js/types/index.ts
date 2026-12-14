@@ -47,6 +47,14 @@ export type Paginated<T> = {
 export type SharedProps = {
     name: string;
     auth: { user: User | null };
-    unreadNotifications: number;
     status: string | null;
+};
+
+export type Revision = {
+    id: number;
+    song_id: number;
+    number: number;
+    summary: string | null;
+    user: User | null;
+    created_at: string;
 };

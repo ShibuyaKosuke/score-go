@@ -85,3 +85,20 @@ func FormatSeconds(seconds int) string {
 
 	return fmt.Sprintf("%d分%d秒", seconds/60, seconds%60)
 }
+
+// AnalysisView は画面に出す解析 1 件。計算した値も一緒に渡す...
+type AnalysisView struct {
+	AudioAnalysis
+	CanRetry      bool    `json:"can_retry"`
+	Finished      bool    `json:"finished"`
+	DurationLabel *string `json:"duration_label"`
+}
+
+func ViewAnalyses(analyses []AudioAnalysis) []AnalysisView {
+	views := make([]AnalysisView, 0, len(analyses))
+	for _, a := range analyses {
+		views = append(views, AnalysisView{AudioAnalysis: a, CanRetry: a.CanRetry(), Finished: a.IsFinished(), DurationLabel: a.DurationLabel()})
+	}
+
+	return views
+}

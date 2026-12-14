@@ -62,6 +62,14 @@ func (u User) MailAddress() mail.Address {
 	return mail.Address{Name: u.Name, Email: u.Email}
 }
 
+func (u User) HasVerifiedEmail() bool {
+	return u.EmailVerifiedAt != nil
+}
+
+func (u User) EmailForVerification() string {
+	return u.Email
+}
+
 // HasPassword は false なら Google だけで登録した人...
 func (u User) HasPassword() bool {
 	return u.Password != nil

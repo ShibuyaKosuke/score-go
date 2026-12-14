@@ -3,6 +3,7 @@ import { Music } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Callout } from '@/components/ui';
+import { useStatus } from '@/lib/status';
 import type { SharedProps } from '@/types';
 
 export default function AuthLayout({
@@ -14,7 +15,8 @@ export default function AuthLayout({
     description?: string;
     children: ReactNode;
 }) {
-    const { name, status } = usePage<SharedProps>().props;
+    const { name } = usePage<SharedProps>().props;
+    const status = useStatus();
 
     return (
         <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-white p-6 text-zinc-800 md:p-10 dark:bg-zinc-900 dark:text-zinc-100">

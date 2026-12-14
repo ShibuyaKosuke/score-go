@@ -1,6 +1,8 @@
 package bootstrap
 
 import (
+	"context"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -13,6 +15,7 @@ import (
 	"app/database/migrations"
 	"app/database/schema"
 	"app/database/seeders"
+	"app/events"
 	"app/jobs"
 	"app/listeners"
 	"app/models"
@@ -54,8 +57,20 @@ func Options() laravel.Options {
 }
 
 func share(r *web.Request) (inertia.Props, error) {
-	return inertia.Props{
-		"name":   config.From(r).App.Name,
-		"status": r.Session().Get("status"),
-	}, nil
+	user := models.CurrentUser(r)
+	props := inertia.Props{
+		"name":          config.From(r).App.Name,
+		"status":        r.Session().Get("status"),
+		"auth.user":     user,
+		"notifications": []models.NotificationView{},
+	}
+
+	// 🔔の中身。解析が終わると本人のチャンネルに届き、開いている画面でも読み直される...
+	if user != nil {
+		props["notifications"] = inertia.Lazy(func(ctx context.Context) ([]models.NotificationView, error) {
+			return models.RecentNotifications(ctx, user.ID)
+		}).Live(events.NotificationCreated{UserID: user.ID})
+	}
+
+	return props, nil
 }
